@@ -19,6 +19,7 @@ import { NODE_TYPES, createLocalNode, newNodeId } from '@/components/internal/no
 import { DEFAULT_TOOLBAR_TOOLS } from '@/lib/settings/defaults';
 import UserDrawer from '@/components/internal/layout/UserDrawer';
 import { SessionControlsContext } from '@/components/internal/colab/live/SessionContext';
+import { SketchPreviewProvider } from '@/components/internal/sketch/preview-context';
 import SessionLiveLayer from '@/components/internal/colab/live/SessionLiveLayer';
 import SessionStatusBar from '@/components/internal/colab/live/SessionStatusBar';
 import SessionEndedOverlay from '@/components/internal/colab/live/SessionEndedOverlay';
@@ -270,6 +271,8 @@ export default function CollabPage({ params }) {
                     </div>
 
                     <div className={`absolute inset-0 transition-opacity duration-1000 ${!isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+                        {/* Hosted boards can carry sketch and annotated image nodes, which read their previews from here. */}
+                        <SketchPreviewProvider nodes={nodes}>
                         <ReactFlow
                             nodes={nodes}
                             edges={edges}
@@ -313,6 +316,7 @@ export default function CollabPage({ params }) {
                                 />
                             )}
                         </ReactFlow>
+                        </SketchPreviewProvider>
                         <SessionStatusBar controls={controls} canEdit={editable} role={role} preference={preference} />
                         <UserDrawer
                             members={members}

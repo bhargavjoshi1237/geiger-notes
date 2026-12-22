@@ -14,7 +14,7 @@ import { PenTool } from "lucide-react";
 
 const SketchPreviewContext = createContext({
   rows: new Map(),
-  pending: false,
+  pendingIds: new Set(),
   invalidateSketch: () => {},
   onOpenSketch: null,
 });
